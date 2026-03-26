@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "163731490042",
+    "project_id": "incubator-ce32f",
+    "storage_bucket": "incubator-ce32f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:163731490042:android:cb76327e3be55b4cb9b543",
+        "android_client_info": {
+          "package_name": "com.example.incubator_mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCCJ36QTM6-D-VFEthBUIEPF2bHRjShzNw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
