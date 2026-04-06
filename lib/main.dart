@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
-import 'package:firebase_messaging/firebase_messaging.dart'; // MOVED TO TOP
+import 'package:firebase_messaging/firebase_messaging.dart'; 
 import 'firebase_options.dart'; 
 import 'package:wakelock_plus/wakelock_plus.dart';
 
@@ -30,15 +30,14 @@ class _IncubatorMonitorState extends State<IncubatorMonitor> {
   void initState() {
     super.initState();
     _initWebRTC();
-    setupNotifications(); // This will now find the function below
+    setupNotifications(); 
     WakelockPlus.enable();
   }
 
-  // --- NEW SEPARATE FUNCTION FOR NOTIFICATIONS ---
+ 
   void setupNotifications() async {
     FirebaseMessaging messaging = FirebaseMessaging.instance;
 
-    // Request permission (Required for Android 13+)
     NotificationSettings settings = await messaging.requestPermission(
       alert: true,
       badge: true,
@@ -46,7 +45,6 @@ class _IncubatorMonitorState extends State<IncubatorMonitor> {
     );
 
     if (settings.authorizationStatus == AuthorizationStatus.authorized) {
-      // Subscribe to the "incubator_alerts" channel
       await messaging.subscribeToTopic("incubator_alerts");
       print("🔔 Subscribed to Incubator Alerts");
     }
